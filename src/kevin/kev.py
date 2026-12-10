@@ -9,6 +9,12 @@ def fetch_kev():
     data = response.json()
     return data["vulnerabilities"]
 
+def newest(vulns, n=10):
+    """Return the 10 most recently added vulnerabilities, newest first"""
+    #sort by the 'dateAdded' field, descending, and keep the first n
+    return sorted(vulns, key=lambda v: v["dateAdded"], reverse=True)[:n]
+
 if __name__ == "__main__":
     vulns = fetch_kev()
-    print(f"Fetched {len(vulns)} vulnerabilities")
+    for v in newest(vulns):
+        print(v["dateAdded"], v["cveID"], v["vulnerabilityName"])
