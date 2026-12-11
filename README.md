@@ -19,4 +19,9 @@ GitHub Actions runs on a schedule, fetches and merges data, scores each
 CVE, sends alerts via ntfy, and publishes a ranked dashboard.
 
 ## Setup
-Coming soon.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python src/kevin/kev.py
+```
