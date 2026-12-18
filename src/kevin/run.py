@@ -1,10 +1,11 @@
+import os
+
 from kevin.epss import fetch_epss
 from kevin.kev import fetch_kev
 from kevin.merge import build_records
 from kevin.nvd import fetch_nvd_many
 from kevin.score import rank_records
 from kevin.seen import find_new, load_seen, save_seen
-import os 
 from kevin.notify import notify
 
 def main():
