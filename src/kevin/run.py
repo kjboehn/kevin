@@ -1,10 +1,12 @@
+import os
+
 from kevin.epss import fetch_epss
 from kevin.kev import fetch_kev
 from kevin.merge import build_records
 from kevin.nvd import fetch_nvd_many
 from kevin.score import rank_records
 from kevin.seen import find_new, load_seen, save_seen
-
+from kevin.notify import notify
 
 def main():
     vulns = fetch_kev()
@@ -29,9 +31,14 @@ def main():
     for r in ranked:
         print(f'{r["tier"]:9} cvss={r["cvss"]}  epss={r["epss"]}  {r["cve_id"]}  {r["name"]}')
 
-    # Save last, so a crash above means these CVEs are retried next run.
+    # Alert first, save last: if sending fails, these CVEs stay unseen
+    # and are retried on the next run.
+    if os.environ.get("NTFY_TOPIC"):
+        notify(ranked)
+    else:
+        print("NTFY_TOPIC not set, skipping notification.")
     save_seen(seen | all_ids)
-    return ranked
+    return ranked    
 
 
 if __name__ == "__main__":
