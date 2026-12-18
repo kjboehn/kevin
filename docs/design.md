@@ -9,4 +9,21 @@ iOS doesn't let apps run custom code in the background on a schedule.
 Running in the cloud and pushing to the phone solves this.
 
 ## Scoring tiers
-To be filled in during stage 3.
+
+Every record comes from CISA KEV, so all are confirmed exploited. Tiers
+are based on damage (CVSS), likelihood (EPSS), and ransomware use.
+The first matching rule wins.
+
+| Tier | Rule |
+|---|---|
+| CRITICAL | CVSS >= 9.0 AND (known ransomware OR EPSS >= 0.5) |
+| HIGH | CVSS >= 9.0, OR known ransomware, OR (CVSS >= 7.0 AND EPSS >= 0.5) |
+| MEDIUM | CVSS >= 4.0, OR EPSS >= 0.2, OR CVSS unknown |
+| LOW | everything else |
+
+Decisions:
+- Unknown CVSS counts as MEDIUM, not LOW. It's confirmed exploited, so
+  burying it would be worse than over-alerting.
+- A severe new CVE with low EPSS is still HIGH, because EPSS lags for new CVEs.
+- Within a tier, sort by CVSS, then EPSS, highest first.
+- Thresholds are constants in score.py so they're easy to tune.
