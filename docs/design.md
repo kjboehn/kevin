@@ -27,3 +27,10 @@ Decisions:
 - A severe new CVE with low EPSS is still HIGH, because EPSS lags for new CVEs.
 - Within a tier, sort by CVSS, then EPSS, highest first.
 - Thresholds are constants in score.py so they're easy to tune.
+
+## Tracking seen CVEs
+
+State lives in data/seen.json, a sorted list of CVE IDs (sorted so git
+diffs stay readable). On the first run (no file), KEVin records every
+current KEV entry as seen and sends no alerts. Later runs treat only
+unseen CVEs as new, which also limits NVD lookups to new entries.
