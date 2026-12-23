@@ -34,3 +34,11 @@ State lives in data/seen.json, a sorted list of CVE IDs (sorted so git
 diffs stay readable). On the first run (no file), KEVin records every
 current KEV entry as seen and sends no alerts. Later runs treat only
 unseen CVEs as new, which also limits NVD lookups to new entries.
+
+## Dashboard
+
+A static page (site/index.html) shows the 10 most recently added KEV
+entries, ranked by tier. It is regenerated on every run and deployed to
+GitHub Pages through Actions, so generated files never enter git history.
+Text from external data is HTML-escaped before it goes into the page.
+There is no records cache: 10 NVD lookups per run is well inside the rate limit.
