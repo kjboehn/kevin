@@ -9,9 +9,6 @@ The name is a nod to CISA's KEV (Known Exploited Vulnerabilities) catalog.
 
 **Live dashboard:** https://kjboehn.github.io/kevin/
 
-![Dashboard on iPhone](docs/images/dashboard.png)
-![Alert on iPhone](docs/images/notification.png)
-
 ## How it works
 
 ```
